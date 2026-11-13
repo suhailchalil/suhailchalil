@@ -134,9 +134,18 @@ def wrap(s: str, role: str, size: float, max_w: float, ls: float = 0) -> list[st
     return lines
 
 
+try:
+    import brotli  # noqa: F401  (WOFF2 needs it)
+    FONT_FLAVOR = "woff2"
+except ImportError:
+    # Without brotli, fontTools cannot write WOFF2. Plain WOFF needs nothing
+    # extra and renders the same; only the embedded fonts are a little larger.
+    FONT_FLAVOR = "woff"
+
+
 def subset_b64(role: str, chars: set[str]) -> str:
     opts = ftsubset.Options()
-    opts.flavor = "woff2"
+    opts.flavor = FONT_FLAVOR
     opts.layout_features = ["kern", "liga", "calt", "case"]
     opts.hinting = False
     opts.desubroutinize = True
@@ -146,7 +155,7 @@ def subset_b64(role: str, chars: set[str]) -> str:
     sub.populate(text="".join(sorted(chars)) + " ")
     sub.subset(font)
     buf = io.BytesIO()
-    font.flavor = "woff2"
+    font.flavor = FONT_FLAVOR
     font.save(buf)
     return base64.b64encode(buf.getvalue()).decode()
 
@@ -225,8 +234,8 @@ class Doc:
         for role, chars in sorted(self.used.items()):
             _, fam, fb, style, weight = ROLES[role]
             css.append(
-                f"@font-face{{font-family:'{fam}';src:url(data:font/woff2;base64,{subset_b64(role, chars)}) "
-                f"format('woff2');font-style:{style};font-weight:{weight};}}"
+                f"@font-face{{font-family:'{fam}';src:url(data:font/{FONT_FLAVOR};base64,{subset_b64(role, chars)}) "
+                f"format('{FONT_FLAVOR}');font-style:{style};font-weight:{weight};}}"
             )
             css.append(f".{role}{{font-family:'{fam}',{fb};font-style:{style};font-weight:{weight};}}")
         css += self.css
@@ -500,7 +509,7 @@ def invito() -> None:
             "RSVP and guest replies. Role: product, design, frontend, backend and motion. Stack: Next.js, React, "
             "TypeScript, GSAP, Three.js, Supabase, Stripe, Razorpay, Resend.")
     card(d, glows=[(880, 400, 460, GOLD, .26, ""), (60, 80, 300, GOLD, .08, "")])
-    section_head(d, "02", "SELECTED WORK", "N° 01 — FEATURED PRODUCT")
+    section_head(d, "N° 02", "FEATURED PRODUCT", "PUBLIC CASE STUDY · PRIVATE SOURCE")
 
     # left column
     d.t(L, 168, 13, ("FULL-STACK PRODUCT  ·  PRE-LAUNCH", "mono-m", GOLD), ls=3)
@@ -563,9 +572,13 @@ def invito() -> None:
 
 
 def project(file: str, num: str, kind: str, url: str, t1: str, t2: str, desc: str, feats: list[str],
-            stack: str, image: Path, accent: str, flip: bool) -> None:
+            stack: str, image: Path, accent: str, flip: bool, host: str | None = None,
+            badge: str = "LIVE ↗", head: tuple[str, str, str] | None = None) -> None:
+    """A project card. A private project has no url: pass `host` for the browser
+    bar, a `badge` such as "PRIVATE", and optionally its own section `head`."""
+    where = f"Live demo at {url}." if url else "Private project."
     d = Doc(W, 560, f"{t1} {t2.rstrip('.')} — {kind.title()}",
-            f"{desc} Highlights: {', '.join(feats)}. Built with {stack}. Live demo at {url}.")
+            f"{desc} Highlights: {', '.join(feats)}. Built with {stack}. {where}")
     fw = 620
     ih = fw * 9 / 16
     fy = 118
@@ -573,7 +586,7 @@ def project(file: str, num: str, kind: str, url: str, t1: str, t2: str, desc: st
     tx = L if flip else fx + fw + 56
     tcol = (fx - 56 - L) if flip else (R - tx)
     card(d, glows=[(fx + fw / 2, fy + 210, 420, accent, .34, ""), (tx + 200, 500, 300, GOLD, .10, "")])
-    section_head(d, num, kind, url.replace("https://", "").rstrip("/").upper())
+    section_head(d, *(head or (num, kind, url.replace("https://", "").rstrip("/").upper())))
 
     # browser frame
     d.defs.append(f'<clipPath id="shot"><path d="M{fx} {fy + 38}H{fx + fw}V{fy + 38 + ih - 14:.1f}'
@@ -582,7 +595,7 @@ def project(file: str, num: str, kind: str, url: str, t1: str, t2: str, desc: st
           f'stroke="{IVORY}" stroke-opacity=".14"/>')
     for i in range(3):
         d.add(f'<circle cx="{fx + 22 + i * 17}" cy="{fy + 19}" r="5" fill="{IVORY}" fill-opacity=".16"/>')
-    host = url.replace("https://", "").rstrip("/")
+    host = host or url.replace("https://", "").rstrip("/")
     uw = tw(host, "mono", 11.5, .4) + 40
     d.add(f'<rect x="{fx + fw / 2 - uw / 2:.1f}" y="{fy + 7}" width="{uw:.1f}" height="24" rx="12" fill="{IVORY}" '
           f'fill-opacity=".05"/>')
@@ -610,7 +623,7 @@ def project(file: str, num: str, kind: str, url: str, t1: str, t2: str, desc: st
     d.add(f'<line x1="{tx}" y1="{base - 32:.1f}" x2="{tx + tcol}" y2="{base - 32:.1f}" stroke="{IVORY}" '
           f'stroke-opacity=".10"/>')
     d.t(tx, base - 2, 12, (stack.upper(), "mono", MUTED), ls=2)
-    d.t(tx + tcol, base - 2, 12, ("LIVE ↗", "mono-m", GOLD), anchor="end", ls=2.4)
+    d.t(tx + tcol, base - 2, 12, (badge, "mono-m", GOLD), anchor="end", ls=2.4)
 
     close_card(d)
     d.save(file)
@@ -782,19 +795,23 @@ def main() -> None:
     ASSETS.mkdir(exist_ok=True)
     hero()
     about()
+    # N° 01 opens the Selected work section. Its source is private, so it has
+    # no live or source link: the card carries a PRIVATE tag instead.
+    project("work-the-opus.svg", "N° 01", "REAL ESTATE WEBSITE", "",
+            "The Opus,", "Dubai.",
+            "A cinematic site for a Zaha Hadid tower: an aerial film turns day to night, then every floor "
+            "lights up on hover.",
+            ["Day-to-night opening film", "23 floors that light up on hover", "No animation library"],
+            "HTML · CSS · JavaScript", MEDIA / "the-opus.webp", "#3B6FE0", False,
+            host="the-opus  ·  private build", badge="PRIVATE",
+            head=("02", "SELECTED WORK", "N° 01 — PRIVATE PROJECT"))
     invito()
-    project("work-klack.svg", "N° 02", "E-COMMERCE CONCEPT", "https://suhailchalil.github.io/klack/",
+    project("work-klack.svg", "N° 03", "E-COMMERCE CONCEPT", "https://suhailchalil.github.io/klack/",
             "KLACK", "storefront.",
             "An interactive mechanical keyboard storefront concept with layered motion, product storytelling and "
             "responsive design.",
             ["Layered, scroll-led motion", "Product storytelling", "Responsive on every screen"],
-            "HTML · CSS · JavaScript", MEDIA / "klack.webp", "#7C4DFF", False)
-    project("work-prime.svg", "N° 03", "CAMPAIGN HERO", "https://suhailchalil.github.io/prime-hydration/",
-            "PRIME", "Hydration.",
-            "A three-flavour campaign hero with swipe navigation and layered parallax, built in both vanilla "
-            "JavaScript and Next.js.",
-            ["Three flavours, swipe navigation", "Layered parallax", "Vanilla JS and Next.js builds"],
-            "Next.js · React · JavaScript", MEDIA / "prime-hydration.webp", "#2F7BFF", True)
+            "HTML · CSS · JavaScript", MEDIA / "klack.webp", "#7C4DFF", True)
     project("work-rose-eternelle.svg", "N° 04", "SCROLL FILM · WEBGL", "https://suhailchalil.github.io/rose-eternelle/",
             "Rose", "Éternelle.",
             "A scroll-driven fragrance film that moves from video into a layered WebGL world and through a cloud "

@@ -9,6 +9,8 @@
 
 <img src="assets/about.svg" width="100%" alt="About — Strong design, practical engineering, real results. I’m a freelance developer and creative technologist. I build websites and mobile experiences, use AI to automate useful work and make video, and connect the finished product to digital marketing. Services: web development, mobile apps, AI automation, AI video and digital marketing.">
 
+<img src="assets/work-the-opus.svg" width="100%" alt="N° 01, private project: The Opus, Dubai — a cinematic website for a Zaha Hadid tower. An aerial film turns from day to night and lands on the building, where each of its 23 floors lights up on hover. HTML, CSS and JavaScript, with no animation library. The source is private.">
+
 <a href="https://github.com/suhailchalil/invito-bello-case-study">
   <img src="assets/work-invito-bello.svg" width="100%" alt="Featured: Invito Bello, a premium digital-invitation product designed and developed from scratch. 13 original mobile-first designs, a live personalisation studio, secure publishing after payment, RSVP and guest replies. Role: product, design, frontend, backend and motion. Built with Next.js, React, TypeScript, GSAP, Three.js, Supabase and Stripe.">
 </a>
@@ -22,14 +24,6 @@
 <p align="center">
   <a href="https://suhailchalil.github.io/klack/"><img src="assets/btn-live.svg" height="42" alt="KLACK live demo"></a>&nbsp;&nbsp;
   <a href="https://github.com/suhailchalil/klack"><img src="assets/btn-source.svg" height="42" alt="KLACK source code"></a>
-</p>
-
-<a href="https://suhailchalil.github.io/prime-hydration/">
-  <img src="assets/work-prime.svg" width="100%" alt="PRIME Hydration — a three-flavour campaign hero with swipe navigation and layered parallax, built in both vanilla JavaScript and Next.js.">
-</a>
-<p align="center">
-  <a href="https://suhailchalil.github.io/prime-hydration/"><img src="assets/btn-live.svg" height="42" alt="PRIME Hydration live demo"></a>&nbsp;&nbsp;
-  <a href="https://github.com/suhailchalil/prime-hydration"><img src="assets/btn-source.svg" height="42" alt="PRIME Hydration source code"></a>
 </p>
 
 <a href="https://suhailchalil.github.io/rose-eternelle/">
