@@ -9,7 +9,12 @@
 
 <img src="assets/about.svg" width="100%" alt="About — Strong design, practical engineering, real results. I’m a freelance developer and creative technologist. I build websites and mobile experiences, use AI to automate useful work and make video, and connect the finished product to digital marketing. Services: web development, mobile apps, AI automation, AI video and digital marketing.">
 
-<img src="assets/work-the-opus.svg" width="100%" alt="N° 01, private project: The Opus, Dubai — a cinematic website for a Zaha Hadid tower. An aerial film turns from day to night and lands on the building, where each of its 23 floors lights up on hover. HTML, CSS and JavaScript, with no animation library. The source is private.">
+<a href="https://suhailchalil.github.io/the-opus-demo/">
+  <img src="assets/work-the-opus.svg" width="100%" alt="N° 01: The Opus, Dubai — a cinematic website for a Zaha Hadid tower. One hero walks you into the lobby, then seven sky-blue pages each move their own way. 23 floors light up on hover. HTML, CSS and JavaScript, with no animation library. Live demo at suhailchalil.github.io/the-opus-demo. The source code is private.">
+</a>
+<p align="center">
+  <a href="https://suhailchalil.github.io/the-opus-demo/"><img src="assets/btn-live.svg" height="42" alt="The Opus live demo"></a>
+</p>
 
 <a href="https://github.com/suhailchalil/invito-bello-case-study">
   <img src="assets/work-invito-bello.svg" width="100%" alt="Featured: Invito Bello, a premium digital-invitation product designed and developed from scratch. 13 original mobile-first designs, a live personalisation studio, secure publishing after payment, RSVP and guest replies. Role: product, design, frontend, backend and motion. Built with Next.js, React, TypeScript, GSAP, Three.js, Supabase and Stripe.">
@@ -18,12 +23,11 @@
   <a href="https://github.com/suhailchalil/invito-bello-case-study"><img src="assets/btn-case-study.svg" height="42" alt="Read the Invito Bello case study"></a>
 </p>
 
-<a href="https://suhailchalil.github.io/klack/">
-  <img src="assets/work-klack.svg" width="100%" alt="KLACK — an interactive mechanical keyboard storefront concept with layered motion, product storytelling and responsive design. HTML, CSS and JavaScript.">
+<a href="https://suhailchalil.github.io/vael-hotel-demo/">
+  <img src="assets/work-vael.svg" width="100%" alt="Vael — a concept website for a dark cliffside hotel on a black sand coast, with a different scroll motion in every section: a pinned hero with a living card, a sideways walk through the suites, and a phone layout. HTML, CSS and JavaScript. Live demo at suhailchalil.github.io/vael-hotel-demo. The source code is private.">
 </a>
 <p align="center">
-  <a href="https://suhailchalil.github.io/klack/"><img src="assets/btn-live.svg" height="42" alt="KLACK live demo"></a>&nbsp;&nbsp;
-  <a href="https://github.com/suhailchalil/klack"><img src="assets/btn-source.svg" height="42" alt="KLACK source code"></a>
+  <a href="https://suhailchalil.github.io/vael-hotel-demo/"><img src="assets/btn-live.svg" height="42" alt="Vael live demo"></a>
 </p>
 
 <a href="https://suhailchalil.github.io/rose-eternelle/">

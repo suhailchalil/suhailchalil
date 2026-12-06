@@ -573,10 +573,14 @@ def invito() -> None:
 
 def project(file: str, num: str, kind: str, url: str, t1: str, t2: str, desc: str, feats: list[str],
             stack: str, image: Path, accent: str, flip: bool, host: str | None = None,
-            badge: str = "LIVE ↗", head: tuple[str, str, str] | None = None) -> None:
+            badge: str = "LIVE ↗", head: tuple[str, str, str] | None = None,
+            private_source: bool = False) -> None:
     """A project card. A private project has no url: pass `host` for the browser
-    bar, a `badge` such as "PRIVATE", and optionally its own section `head`."""
+    bar, a `badge` such as "PRIVATE", and optionally its own section `head`.
+    `private_source` marks a card that has a live demo but no public source."""
     where = f"Live demo at {url}." if url else "Private project."
+    if url and private_source:
+        where += " The source code is private."
     d = Doc(W, 560, f"{t1} {t2.rstrip('.')} — {kind.title()}",
             f"{desc} Highlights: {', '.join(feats)}. Built with {stack}. {where}")
     fw = 620
@@ -797,21 +801,21 @@ def main() -> None:
     about()
     # N° 01 opens the Selected work section. Its source is private, so it has
     # no live or source link: the card carries a PRIVATE tag instead.
-    project("work-the-opus.svg", "N° 01", "REAL ESTATE WEBSITE", "",
+    project("work-the-opus.svg", "N° 01", "REAL ESTATE WEBSITE", "https://suhailchalil.github.io/the-opus-demo/",
             "The Opus,", "Dubai.",
-            "A cinematic site for a Zaha Hadid tower: an aerial film turns day to night, then every floor "
-            "lights up on hover.",
-            ["Day-to-night opening film", "23 floors that light up on hover", "No animation library"],
+            "A cinematic site for a Zaha Hadid tower: one hero walks you into the lobby, then seven sky-blue pages "
+            "each move their own way.",
+            ["Night-to-day scroll film", "23 floors that light up on hover", "No animation library"],
             "HTML · CSS · JavaScript", MEDIA / "the-opus.webp", "#3B6FE0", False,
-            host="the-opus  ·  private build", badge="PRIVATE",
-            head=("02", "SELECTED WORK", "N° 01 — PRIVATE PROJECT"))
+            private_source=True,
+            head=("02", "SELECTED WORK", "N° 01 — LIVE DEMO · CODE PRIVATE"))
     invito()
-    project("work-klack.svg", "N° 03", "E-COMMERCE CONCEPT", "https://suhailchalil.github.io/klack/",
-            "KLACK", "storefront.",
-            "An interactive mechanical keyboard storefront concept with layered motion, product storytelling and "
-            "responsive design.",
-            ["Layered, scroll-led motion", "Product storytelling", "Responsive on every screen"],
-            "HTML · CSS · JavaScript", MEDIA / "klack.webp", "#7C4DFF", True)
+    project("work-vael.svg", "N° 03", "HOTEL WEBSITE · CONCEPT", "https://suhailchalil.github.io/vael-hotel-demo/",
+            "Vael,", "a coast.",
+            "A dark, cliffside hotel on a black sand coast, with a different scroll motion in every section.",
+            ["Pinned hero with a living card", "Sideways walk through the suites", "Works on phones"],
+            "HTML · CSS · JavaScript", MEDIA / "vael.webp", "#C98B3E", True,
+            private_source=True, head=("N° 03", "HOTEL WEBSITE · CONCEPT", "LIVE DEMO · CODE PRIVATE"))
     project("work-rose-eternelle.svg", "N° 04", "SCROLL FILM · WEBGL", "https://suhailchalil.github.io/rose-eternelle/",
             "Rose", "Éternelle.",
             "A scroll-driven fragrance film that moves from video into a layered WebGL world and through a cloud "
