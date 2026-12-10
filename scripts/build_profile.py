@@ -816,12 +816,12 @@ def main() -> None:
             ["Pinned hero with a living card", "Sideways walk through the suites", "Works on phones"],
             "HTML · CSS · JavaScript", MEDIA / "vael.webp", "#C98B3E", True,
             private_source=True, head=("N° 03", "HOTEL WEBSITE · CONCEPT", "LIVE DEMO · CODE PRIVATE"))
-    project("work-rose-eternelle.svg", "N° 04", "SCROLL FILM · WEBGL", "https://suhailchalil.github.io/rose-eternelle/",
-            "Rose", "Éternelle.",
-            "A scroll-driven fragrance film that moves from video into a layered WebGL world and through a cloud "
-            "transition.",
-            ["Video into a layered WebGL world", "Scroll-driven art direction", "Cloud transition"],
-            "Three.js · WebGL · JavaScript", MEDIA / "rose-eternelle.webp", "#E79AA7", False)
+    project("work-brace.svg", "N° 04", "RESTAURANT WEBSITE · CONCEPT", "https://suhailchalil.github.io/brace-restaurant-demo/",
+            "Brace,", "by the fire.",
+            "A pasta and wood-fire restaurant told by scroll: you walk in the door, then a plate comes apart.",
+            ["Walk through the door as you scroll", "A plate taken apart, layer by layer", "A booking form that checks itself"],
+            "HTML · CSS · JavaScript", MEDIA / "brace.webp", "#D9572B", False,
+            private_source=True, head=("N° 04", "RESTAURANT WEBSITE · CONCEPT", "LIVE DEMO · CODE PRIVATE"))
     approach()
     toolkit()
     contact()

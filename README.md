@@ -30,12 +30,11 @@
   <a href="https://suhailchalil.github.io/vael-hotel-demo/"><img src="assets/btn-live.svg" height="42" alt="Vael live demo"></a>
 </p>
 
-<a href="https://suhailchalil.github.io/rose-eternelle/">
-  <img src="assets/work-rose-eternelle.svg" width="100%" alt="Rose Éternelle — a scroll-driven fragrance film that moves from video into a layered WebGL world and through a cloud transition. Three.js, WebGL and JavaScript.">
+<a href="https://suhailchalil.github.io/brace-restaurant-demo/">
+  <img src="assets/work-brace.svg" width="100%" alt="Brace — a concept website for a pasta and wood-fire restaurant, told by scroll: you walk in through the door, the name catches fire, and a plate of spaghetti comes apart layer by layer. A menu, a ring of rooms and a booking form that checks itself. HTML, CSS and JavaScript. Live demo at suhailchalil.github.io/brace-restaurant-demo. The source code is private.">
 </a>
 <p align="center">
-  <a href="https://suhailchalil.github.io/rose-eternelle/"><img src="assets/btn-live.svg" height="42" alt="Rose Éternelle live demo"></a>&nbsp;&nbsp;
-  <a href="https://github.com/suhailchalil/rose-eternelle"><img src="assets/btn-source.svg" height="42" alt="Rose Éternelle source code"></a>
+  <a href="https://suhailchalil.github.io/brace-restaurant-demo/"><img src="assets/btn-live.svg" height="42" alt="Brace live demo"></a>
 </p>
 
 <img src="assets/approach.svg" width="100%" alt="Approach — the details people feel: clear hierarchy, mobile behaviour, fast loading, thoughtful motion and a reliable path from an idea to a usable product.">
